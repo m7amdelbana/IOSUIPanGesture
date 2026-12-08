@@ -1,24 +1,41 @@
-# About The project
+# iOS Pan Gesture
 
-Simple IOS UIPanGesture Example.
+Drag a folder onto a trash can: a small UIKit example of `UIPanGestureRecognizer`.
 
-A pan gesture occurs any time the user moves one or more fingers around the screen. A screen-edge pan gesture is a specialized pan gesture that originates from the edge of the screen. Use the UIPanGestureRecognizer class for pan gestures and the UIScreenEdgePanGestureRecognizer class for screen-edge pan gestures.
+![Swift](https://img.shields.io/badge/Swift-5-F05138) ![iOS](https://img.shields.io/badge/iOS-12.2%2B-000000) ![UI](https://img.shields.io/badge/UI-UIKit-2396F3)
 
-# Content Of This project
+## How it works
 
-- One ViewController contains 2 UIImageView one is the folder image which is applied on it UIPanGestureRecognizer to move and the other UIImageView is the Trush image.
+| Gesture state | What happens |
+| --- | --- |
+| `.began`, `.changed` | The folder follows the finger |
+| `.ended` over the trash | The folder fades out |
+| `.ended` anywhere else | The folder animates back to where it started |
 
-# Author
+The translation is reset after every update, so each callback moves the view only by the latest change:
 
-Mohamed Elbana [LinkedIn Profile](https://www.linkedin.com/in/mohamed-elbana-a5a214ab)
+```swift
+let translation = sender.translation(in: view)
+view.center = CGPoint(x: view.center.x + translation.x, y: view.center.y + translation.y)
+sender.setTranslation(.zero, in: view)
+```
 
-Created by Mohamed Elbana on 2019.
-Copyright © 2019 Mohamed Elbana.
+`frame.intersects(_:)` detects the drop.
 
-## Further Help
+## Getting started
 
-To get more help on the project, you can contact with me by email address `m7amdelbana@gmail.com`
+```bash
+git clone https://github.com/m7amdelbana/IOSUIPanGesture.git
+cd IOSUIPanGesture
+open "UIPanGesture.xcodeproj"
+```
 
-## Note
+Pick a simulator and press **⌘R**. To run on a device, choose your own team under **Signing & Capabilities**. All of the logic is in `UIPanGesture/ViewController.swift`.
 
-This project created on 2019, some code might be depreciated or become need to improve.
+> Written in 2019 as a learning sample. Some APIs and dependencies have newer versions today.
+
+## Author
+
+**Mohamed Elbana** · [GitHub](https://github.com/m7amdelbana) · [LinkedIn](https://www.linkedin.com/in/mohamed-elbana-a5a214ab)
+
+Questions and suggestions are welcome: please open an issue.
